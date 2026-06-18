@@ -16,6 +16,9 @@
     p { line-height: 1.8; color: #94a3b8; margin-bottom: 16px; }
     .commands { background: #1e293b; border-radius: 12px; padding: 24px; font-family: monospace; font-size: 1rem; line-height: 2; }
     .commands span { color: #10b981; }
+    .auto { background: #1e293b; border-radius: 12px; padding: 24px; border-left: 4px solid #10b981; margin-bottom: 16px; }
+    .auto h3 { color: #10b981; margin-bottom: 10px; }
+    .auto p { color: #94a3b8; font-size: 0.95rem; }
     .canvas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
     .canvas-card { background: #1e293b; border-radius: 12px; padding: 24px; border-left: 4px solid #10b981; }
     .canvas-card h3 { color: #10b981; margin-bottom: 10px; }
@@ -26,28 +29,44 @@
   </style>
 </head>
 <body>
-
 <header>
   <h1>💊 vitals</h1>
   <p>A private, offline health habit tracker for the command line</p>
   <div class="badge">Built with Rust 🦀</div>
 </header>
-
 <section>
   <h2>🔍 The Problem</h2>
   <p>As a Health Informatics student, I study patient adherence and health outcomes every day — yet I personally forget to drink water, take my vitamins, and log my sleep consistently.</p>
-  <p>Every tracking app wants my data in the cloud, requires an account, and is filled with ads. I wanted something <strong style="color:#10b981">simple, private, and fast</strong> — something I could run in my terminal in under 2 seconds.</p>
+  <p>Every tracking app wants my data in the cloud, requires an account, and is filled with ads. I wanted something <strong style="color:#10b981">simple, private, and automated</strong> — something that tracks me without me having to remember.</p>
 </section>
-
 <section>
-  <h2>⚡ How It Works</h2>
+  <h2>🤖 Automation Features</h2>
+  <div class="auto">
+    <h3>😴 Auto Sleep Detection</h3>
+    <p>Reads Linux system logs to automatically detect when your laptop was suspended and resumed — then logs your sleep duration without you typing anything.</p>
+    <div class="commands" style="margin-top:12px">
+      <span>$</span> vitals auto-sleep<br/>
+      <span>✅</span> Auto-logged: sleep 7h (auto-detected) at 2026-06-03 08:14
+    </div>
+  </div>
+  <div class="auto">
+    <h3>⏰ Automatic Reminders</h3>
+    <p>Sets up a cron job that runs in the background and reminds you to log water, meds, or food every X hours — without any app running.</p>
+    <div class="commands" style="margin-top:12px">
+      <span>$</span> vitals remind 2<br/>
+      <span>✅</span> Reminder set! You will be reminded every 2 hour(s).<br/>
+      <span>$</span> vitals remind-off<br/>
+      <span>✅</span> All vitals reminders removed.
+    </div>
+  </div>
+</section>
+<section>
+  <h2>⚡ Manual Logging</h2>
   <div class="commands">
     <span>$</span> vitals log water 500ml<br/>
     <span>✅</span> Logged: water 500ml at 2026-06-03 09:14<br/><br/>
     <span>$</span> vitals log sleep 7.5h<br/>
     <span>✅</span> Logged: sleep 7.5h at 2026-06-03 09:15<br/><br/>
-    <span>$</span> vitals log med aspirin<br/>
-    <span>✅</span> Logged: med aspirin at 2026-06-03 09:15<br/><br/>
     <span>$</span> vitals summary today<br/>
     <span>📋</span> Summary for TODAY (2026-06-03):<br/>
     &nbsp;&nbsp;💧 water — logged 1 time(s)<br/>
@@ -55,7 +74,6 @@
     &nbsp;&nbsp;💊 med — logged 1 time(s)
   </div>
 </section>
-
 <section>
   <h2>💼 Business Model — Lean Canvas</h2>
   <div class="canvas">
@@ -69,15 +87,15 @@
     </div>
     <div class="canvas-card">
       <h3>💡 Solution</h3>
-      <p>A lightweight, offline, terminal-based habit tracker. One binary. No account. No internet.</p>
+      <p>Auto-detects sleep from system logs, sends cron-based reminders, stores data locally. No cloud, no account.</p>
     </div>
     <div class="canvas-card">
       <h3>⭐ Unique Value</h3>
-      <p>100% private. Works offline. Single binary file. Open source core with paid Pro features.</p>
+      <p>100% private. Works offline. Automates tracking without any app running in the background.</p>
     </div>
     <div class="canvas-card">
       <h3>💰 Revenue</h3>
-      <p>Free open-source core → Paid Pro tier with reminders, CSV/PDF export, and data visualisation.</p>
+      <p>Free open-source core → Paid Pro tier with wearable integration, PDF reports, and data visualisation.</p>
     </div>
     <div class="canvas-card">
       <h3>📢 Channels</h3>
@@ -85,7 +103,6 @@
     </div>
   </div>
 </section>
-
 <section>
   <h2>⬇️ Download</h2>
   <div class="download">
@@ -93,10 +110,8 @@
     <a href="https://github.com/temitopeabejide/vitals/actions">Download from GitHub Actions ↗</a>
   </div>
 </section>
-
 <footer>
   <p>Built by a Health Informatics student at Deggendorf Institute of Technology · Powered by Rust 🦀</p>
 </footer>
-
 </body>
 </html>
